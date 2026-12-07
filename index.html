@@ -364,17 +364,49 @@ a:focus-visible{outline:3px solid #E4FF1A;outline-offset:3px}
 .lgTile img{max-width:100%;max-height:100%;object-fit:contain;display:block}
 @keyframes lgRun{to{transform:translateX(calc(-50% - 9px))}}
 @media (prefers-reduced-motion:reduce){.lgTrack{animation:none}}
-.rbRow{display:flex;align-items:center;gap:26px}
-.rbAd{position:relative;flex:none;width:136px;height:136px}
-.rbRing{position:absolute;inset:-8px;border-radius:50%;border:2px dashed #E4FF1A;animation:hwGear 18s linear infinite;box-shadow:0 0 22px rgba(228,255,26,.3)}
-.rbIn{position:absolute;inset:0;border-radius:50%;background:#fff;overflow:hidden;box-shadow:0 0 0 3px #E4FF1A,0 10px 30px rgba(0,0,0,.5)}
-.rbSl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:26px 16px;box-sizing:border-box;opacity:0;transition:opacity .6s ease}
-.rbSl.on{opacity:1}
-.rbSl img{max-width:100%;max-height:100%;object-fit:contain;display:block}
-@media (max-width:640px){.rbRow{flex-direction:column;align-items:flex-start;gap:22px}.rbAd{width:112px;height:112px;margin-left:8px}.rbSl{padding:22px 12px}}
-@media (prefers-reduced-motion:reduce){.rbRing{animation:none}}
-.rbCorner{position:absolute;top:2%;left:0;z-index:3;width:104px;height:104px}
-@media (max-width:640px){.rbCorner{width:80px;height:80px;top:0;left:8px}.rbCorner .rbSl{padding:16px 10px}}
+@media (max-width:360px){h1{font-size:clamp(30px,10.5vw,40px) !important;overflow-wrap:anywhere}}
+
+.cdBar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 16px;margin:-8px auto 22px;padding:12px 18px;max-width:560px;border:1px solid rgba(228,255,26,.35);border-radius:16px;background:linear-gradient(135deg,rgba(228,255,26,.1),rgba(6,19,15,.6))}
+html[lang=ru] h1{font-size:46px !important}html[lang=en] h1{font-size:54px !important}@media (max-width:640px){html[lang=ru] h1{font-size:38px !important}html[lang=en] h1{font-size:40px !important}}
+.gate{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;background:rgba(4,14,16,.55);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);transition:opacity .4s ease,visibility .4s}
+.gate[hidden]{display:none}.gate.out{opacity:0;visibility:hidden}
+.gateBox{width:100%;max-width:520px;box-sizing:border-box;text-align:center;padding:36px 28px 28px;border-radius:24px;border:1px solid rgba(228,255,26,.4);background:linear-gradient(160deg,rgba(22,64,63,.92),rgba(8,26,28,.95));box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 60px rgba(228,255,26,.12);display:flex;flex-direction:column;align-items:center;gap:14px}
+.gateBox .gk{font:600 12px Manrope,Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#E4FF1A}
+.gateBox h2{margin:0;font:800 34px/1.1 Manrope,Inter,sans-serif;color:#EAF1EF;text-wrap:balance}
+.gateBox p{margin:0;font:400 16px/1.5 Inter,sans-serif;color:#9DB6B1}
+.gateBtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:8px}
+.gateBtn{appearance:none;cursor:pointer;min-height:84px;border-radius:16px;border:1.5px solid rgba(228,255,26,.55);background:rgba(6,19,15,.7);color:#EAF1EF;font:800 20px Manrope,Inter,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:transform .2s,background .2s,color .2s}
+.gateBtn:hover,.gateBtn:focus-visible{background:#E4FF1A;color:#14211E;transform:translateY(-2px);outline:none}
+.gateBtn span{font-size:28px;line-height:1}
+.gateAll{appearance:none;background:none;border:0;cursor:pointer;color:#9DB6B1;font:600 14px Manrope,Inter,sans-serif;text-decoration:underline;min-height:44px;padding:0 12px}
+@media (max-width:480px){.gateBox h2{font-size:26px}.gateBtn{min-height:76px;font-size:18px}}
+.cdBar{display:none}.disc-on .cdBar:not([hidden]){display:flex}
+.cdLbl{font:700 12px Manrope,Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#E4FF1A}
+.cdRow{display:flex;gap:8px}
+.cdBox{display:flex;flex-direction:column;align-items:center;min-width:52px;padding:6px 8px;border-radius:10px;background:#06130F;border:1px solid rgba(228,255,26,.28)}
+.cdBox b{font:800 22px/1.1 Manrope,Inter,sans-serif;color:#EAF1EF;font-variant-numeric:tabular-nums}
+.cdBox i{font:600 10px Manrope,Inter,sans-serif;font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:#9DB6B1}
+.fltBar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;margin:6px auto 26px}
+.fltChips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.fltChip{appearance:none;cursor:pointer;border:1.5px solid rgba(228,255,26,.45);background:rgba(6,19,15,.7);color:#EAF1EF;font:700 13px Manrope,Inter,sans-serif;letter-spacing:.06em;padding:0 18px;min-height:44px;border-radius:999px;transition:background .2s,color .2s}
+.fltChip[aria-pressed="true"]{background:#E4FF1A;color:#14211E;border-color:#E4FF1A}
+.fltSort{appearance:none;cursor:pointer;min-height:44px;padding:0 38px 0 16px;border-radius:999px;border:1.5px solid rgba(228,255,26,.45);color:#EAF1EF;font:700 13px Manrope,Inter,sans-serif;background:#06130F url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23E4FF1A' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center}
+.slot.fltOff{display:none !important}
+.faqSec{background:#06171A;display:flex;justify-content:center}
+.faqIn{width:100%;max-width:820px;box-sizing:border-box;padding:24px 32px 72px;display:flex;flex-direction:column;gap:14px}
+.faqHead{text-align:center;margin-bottom:14px}
+.faqHead span{font:600 13px Manrope,Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#E4FF1A}
+.faqHead h2{margin:10px 0 0;font:800 40px/1.1 Manrope,Inter,sans-serif;color:#EAF1EF;text-wrap:balance}
+.faqIt{border:1px solid rgba(228,255,26,.28);border-radius:14px;background:linear-gradient(160deg,#12393A,#0A2123);overflow:hidden}
+.faqIt summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;min-height:44px;font:700 16px/1.4 Manrope,Inter,sans-serif;color:#EAF1EF}
+.faqIt summary::-webkit-details-marker{display:none}
+.faqIt summary::after{content:"+";flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#E4FF1A;color:#14211E;font:800 18px/1 Manrope,sans-serif;transition:transform .25s}
+.faqIt[open] summary::after{transform:rotate(45deg)}
+.faqIt p{margin:0;padding:0 20px 18px;font:400 15px/1.65 Inter,sans-serif;color:#9DB6B1}
+.langSw{display:flex;gap:2px;padding:3px;border:1px solid rgba(228,255,26,.4);border-radius:999px;background:rgba(6,19,15,.6)}
+.langSw button{appearance:none;cursor:pointer;border:0;background:transparent;color:#EAF1EF;font:700 12px Manrope,Inter,sans-serif;letter-spacing:.08em;min-width:40px;min-height:36px;border-radius:999px}
+.langSw button[aria-pressed="true"]{background:#E4FF1A;color:#14211E}
+@media (max-width:640px){.langSw{order:9}.faqHead h2{font-size:30px}.faqIn{padding:16px 16px 56px}.cdBox{min-width:46px}.cdBox b{font-size:19px}}
 .srchWrap{display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:4px}
 .srch{display:flex;align-items:center;gap:12px;width:100%;max-width:560px;box-sizing:border-box;background:rgba(6,19,15,.7);border:1.5px solid rgba(228,255,26,.55);border-radius:999px;padding:0 8px 0 20px;height:54px;box-shadow:0 0 0 0 rgba(228,255,26,0);transition:box-shadow .25s,border-color .25s}
 .srch:focus-within{border-color:#E4FF1A;box-shadow:0 0 0 4px rgba(228,255,26,.16),0 0 26px rgba(228,255,26,.2)}
@@ -429,6 +461,8 @@ a:focus-visible{outline:3px solid #E4FF1A;outline-offset:3px}
 </style>
 </head>
 <body>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT"><div class="gateBox"><div class="langSw" role="group" aria-label="Dil"><button type="button" data-lang="az" aria-pressed="true">AZ</button><button type="button" data-lang="ru" aria-pressed="false">RU</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><div class="gk">Watch.Gallery.Az</div><h2 id="gateT">Xoş gəlmisiniz!</h2><p>Kimin üçün saat axtarırsınız?</p><div class="gateBtns"><button type="button" class="gateBtn" data-g="w"><span>♀</span>Qadın üçün</button><button type="button" class="gateBtn" data-g="m"><span>♂</span>Kişi üçün</button></div><button type="button" class="gateAll" data-g="all">Hamısına bax</button></div></div>
+
 <div class="vModalBase" id="vmodal" role="dialog" aria-modal="true" aria-label="Watch Gallery .AZ videosu" hidden><div class="vBack" data-vclose></div>
 <div class="vBox"><div class="vStage run">
 <svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
@@ -574,6 +608,7 @@ a:focus-visible{outline:3px solid #E4FF1A;outline-offset:3px}
 <div class="wordmark" aria-label="Watch.Gallery.Az"><span class="wm1 wmBox">WATCH</span><span class="wm2 wmGal">GALLERY</span><span class="wmAz">.AZ</span></div>
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px">
+<div class="langSw" role="group" aria-label="Dil"><button type="button" data-lang="az" aria-pressed="true">AZ</button><button type="button" data-lang="ru" aria-pressed="false">RU</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
 <a class="tap-link" href="#kolleksiya" style="font-family: Manrope, Inter, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #E3ECE9; padding: 12px 4px">Kolleksiya</a><a class="tap-link" href="#sifaris" style="font-family: Manrope, Inter, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #E3ECE9; padding: 12px 4px">Sifariş</a><a class="tap-link" href="#elaqe" style="font-family: Manrope, Inter, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #E3ECE9; padding: 12px 4px">Əlaqə</a>
 <a class="tap-btn" target="_blank" rel="noopener" href="https://wa.me/994556646002" style="background: linear-gradient(135deg, #F6FF8F, #E4FF1A); color: #14211E; font-size: 15px; font-weight: 600; padding: 12px 20px; border-radius: 6px">WhatsApp ilə yaz</a>
 </div>
@@ -628,7 +663,9 @@ a:focus-visible{outline:3px solid #E4FF1A;outline-offset:3px}
 <div style="display: flex; align-items: center; justify-content: center; gap: 14px"><span style="width: 64px; height: 1px; background: rgba(228,255,26,0.55)"></span><span style="width: 8px; height: 8px; background: #E4FF1A; transform: rotate(45deg)"></span><span style="width: 64px; height: 1px; background: rgba(228,255,26,0.55)"></span></div>
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #9DB6B1; max-width: 460px">Bəyəndiyiniz modeli seçin və WhatsApp-da yazın.</p>
 </div>
+<div class="cdBar" id="cdBar" hidden><span class="cdLbl">Endirim bitir</span><div class="cdRow"><div class="cdBox"><b id="cdD">00</b><i>gün</i></div><div class="cdBox"><b id="cdH">00</b><i>saat</i></div><div class="cdBox"><b id="cdM">00</b><i>dəq</i></div><div class="cdBox"><b id="cdS">00</b><i>san</i></div></div></div>
 <div class="srchWrap" style="margin-top:-24px"><label class="srch"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#E4FF1A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="srchIn" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="Saatın adını yazın: Model 03, Sport, Qızıl, Qadın..." aria-label="Saat axtar"><button type="button" id="srchClr" aria-label="Təmizlə" hidden>&times;</button></label><div id="srchInfo" class="srchInfo" aria-live="polite"></div><div id="srchNo" class="srchNo" hidden><p>Bu adla saat tapılmadı.</p><a class="tap-btn" id="srchWa" target="_blank" rel="noopener" href="https://wa.me/994556646002" data-wa-text="Salam, saat axtarıram.">WhatsApp-da soruş, tapaq</a></div></div>
+<div class="fltBar"><div class="fltChips" role="group" aria-label="Filtr"><button type="button" class="fltChip" data-f="all" aria-pressed="true">Hamısı</button><button type="button" class="fltChip" data-f="m" aria-pressed="false">Kişi</button><button type="button" class="fltChip" data-f="w" aria-pressed="false">Qadın</button></div><select class="fltSort" id="sortSel" aria-label="Çeşidlə"><option value="def">Standart sıra</option><option value="asc">Ən ucuz</option><option value="desc">Ən bahalı</option></select></div>
 <div class="shop-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px">
 <div class="slot" style="height: 574px"><div class="tap-card prod" tabindex="0" style="background: linear-gradient(160deg, #16403F 0%, #0C2427 70%); border: 1px solid rgba(228,255,26,0.28); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
 <div style="position: relative; height: 300px; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 46%, rgba(46,120,118,0.7) 0%, rgba(23,56,58,0.35) 45%, transparent 75%)">
@@ -723,9 +760,9 @@ a:focus-visible{outline:3px solid #E4FF1A;outline-offset:3px}
 </div>
 </div>
 </div>
-<div id="proba" class="tpModal" role="dialog" aria-modal="true" aria-label="Saatı bileyində yoxla">
+<div id="proba" class="tpModal" role="dialog" aria-modal="true" aria-label="Saatı biləyində yoxla">
 <div class="tpIn tpFull">
-<div class="tpHead"><h3 id="tpTitle">Bileyində yoxla</h3><button type="button" class="tpX" id="tpClose" aria-label="Bağla">×</button></div>
+<div class="tpHead"><h3 id="tpTitle">Biləyində yoxla</h3><button type="button" class="tpX" id="tpClose" aria-label="Bağla">×</button></div>
 <div class="tpStage" id="tpStage"><canvas id="tpCanvas" aria-label="Saat probası"></canvas><div class="tpHint" id="tpHint">Kamera açılır…</div></div>
 <p class="tpMsg" id="tpMsg"></p>
 <div class="tpBar">
@@ -763,6 +800,7 @@ a:focus-visible{outline:3px solid #E4FF1A;outline-offset:3px}
 </div>
 </div>
 </div>
+<div class="faqSec" id="faq"><div class="faqIn"><div class="faqHead"><span>FAQ</span><h2>Ən çox verilən suallar</h2></div><details class="faqIt"><summary>Necə sifariş verə bilərəm?</summary><p>Kolleksiyadan bəyəndiyiniz saatı seçin və “WhatsApp ilə sifariş et” düyməsinə basın. Modelin adı hazır mesajla bizə gedəcək, qalanını WhatsApp-da razılaşdırırıq.</p></details><details class="faqIt"><summary>Ödəniş necə olur?</summary><p>Saytda ödəniş yoxdur. Ödəniş üsulunu satıcı ilə WhatsApp-da birbaşa razılaşdırırsınız.</p></details><details class="faqIt"><summary>Çatdırılma necə həyata keçirilir?</summary><p>Ünvanı və çatdırılma şərtlərini sifariş zamanı satıcı ilə birbaşa razılaşdırırsınız.</p></details><details class="faqIt"><summary>Saat stokda varmı?</summary><p>Bəyəndiyiniz modeli yazın, mövcudluğunu dərhal deyək.</p></details><details class="faqIt"><summary>Endirim necə işləyir?</summary><p>“TOXUN” düyməsinə toxunanda açılış endirimi aktiv olur və qiymətlər yenilənir. Endirimin bitmə vaxtı yuxarıdakı sayğacda göstərilir.</p></details><details class="faqIt"><summary>Saatı biləyimdə necə yoxlaya bilərəm?</summary><p>Saat kartında “Biləyində yoxla” düyməsinə basın. Kameranı açıb saatı biləyinizin üstündə görə bilərsiniz.</p></details><details class="faqIt"><summary>Sizinlə necə əlaqə saxlaya bilərəm?</summary><p>WhatsApp-da yazın və ya +994 55 664 60 02 nömrəsinə zəng edin.</p></details></div></div>
 <div id="elaqe" style="background: #06171A; display: flex; justify-content: center">
 <div style="width: 100%; max-width: 1080px; box-sizing: border-box; padding: 0 32px 96px">
 <div style="background: linear-gradient(135deg, #14403F 0%, #0A2123 100%); border: 1px solid rgba(228,255,26,0.35); border-radius: 22px; padding: 48px; display: flex; flex-wrap: wrap; gap: 36px 56px">
@@ -935,7 +973,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.ac
     else if(sv){var c=sv.cloneNode(true);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.setAttribute('width','200');c.setAttribute('height','260');c.removeAttribute('style');src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(c));}
     else return;
     var idx=WATCHES.length;
-    try{var oa=p.querySelector('a[href*="wa.me"]');if(oa){var tb=document.createElement('button');tb.type='button';tb.className='tpOpenBtn';tb.textContent='Bileyində yoxla';tb.setAttribute('data-tp',idx);oa.parentNode.insertBefore(tb,oa.nextSibling);}}catch(e){}
+    try{var oa=p.querySelector('a[href*="wa.me"]');if(oa){var tb=document.createElement('button');tb.type='button';tb.className='tpOpenBtn';tb.textContent='Biləyində yoxla';tb.setAttribute('data-tp',idx);oa.parentNode.insertBefore(tb,oa.nextSibling);}}catch(e){}
     WATCHES.push({name:parts[0]||'Model',sub:parts[1]||'',src:src,text:'Salam, '+(nm||'Model')+' saatını sifariş etmək istəyirəm.',s:sc,mm:mm,cf:cf});
   });}catch(e){}
   if(!WATCHES.length)return;
@@ -1047,7 +1085,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.ac
     if(!live||!A.on)return;
     say('Avtomatik izləmə yüklənir…');
     loadHands(function(ok){
-      if(!ok){A.on=false;autoBtn.textContent='Avtomatik izləmə: bağlı';autoBtn.setAttribute('aria-pressed','false');msg.textContent='Avtomatik izləmə yüklənmədi (internet lazımdır). Saatı barmağınızla bileyinizə sürüşdürün.';say('Saatı bileyinizin üstünə sürüşdürün',4500);setRanges();return;}
+      if(!ok){A.on=false;autoBtn.textContent='Avtomatik izləmə: bağlı';autoBtn.setAttribute('aria-pressed','false');msg.textContent='Avtomatik izləmə yüklənmədi (internet lazımdır). Saatı barmağınızla biləyinizə sürüşdürün.';say('Saatı biləyinizin üstünə sürüşdürün',4500);setRanges();return;}
       msg.textContent='';setRanges();say('');
       if(!looping){looping=true;handLoop();}
     });
@@ -1055,7 +1093,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.ac
   autoBtn.addEventListener('click',function(){
     A.on=!A.on;autoBtn.textContent='Avtomatik izləmə: '+(A.on?'açıq':'bağlı');autoBtn.setAttribute('aria-pressed',String(A.on));
     A.has=false;msg.textContent='';
-    if(A.on)startAuto();else{say('Saatı bileyinizin üstünə sürüşdürün',3500);}
+    if(A.on)startAuto();else{say('Saatı biləyinizin üstünə sürüşdürün',3500);}
     setRanges();if(!live)draw();
   });
   /* --- kamera --- */
@@ -1115,7 +1153,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.ac
   function openTry(i){
     st.cur=clamp(i,0,WATCHES.length-1);st.s=WATCHES[st.cur].s;st.x=.5;st.y=.5;st.r=0;A.sm=1;A.ro=0;A.ox=0;A.oy=0;
     order.setAttribute('data-wa-text',WATCHES[st.cur].text);msg.textContent='';pickRender();setRanges();draw();
-    $('tpTitle').textContent=WATCHES[st.cur].name+' · bileyində';$('tpUp').hidden=true;
+    $('tpTitle').textContent=WATCHES[st.cur].name+' · biləyində';$('tpUp').hidden=true;
     modal.classList.add('on');document.documentElement.style.overflow='hidden';modal.scrollTop=0;
     camOn();
   }
@@ -1136,7 +1174,7 @@ function mv(x,y){var r=w.getBoundingClientRect(),px=(x-r.left)/r.width-.5,py=(y-
 function rs(){sv.style.setProperty('--ry','0deg');sv.style.setProperty('--rx','0deg')}
 document.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'||e.buttons||e.pointerType==='touch')mv(e.clientX,e.clientY)},{passive:true});
 document.addEventListener('pointerleave',rs);w.addEventListener('pointerup',function(){setTimeout(rs,900)});
-})();</script><script>(function(){var w=document.getElementById('rbAd');if(!w)return;var sl=w.querySelectorAll('.rbSl'),i=0;if(sl.length<2)return;setInterval(function(){sl[i].classList.remove('on');i=(i+1)%sl.length;sl[i].classList.add('on')},2200)})();</script><script>(function(){var inp=document.getElementById('srchIn');if(!inp)return;var clr=document.getElementById('srchClr'),info=document.getElementById('srchInfo'),no=document.getElementById('srchNo'),wa=document.getElementById('srchWa'),slots=[].slice.call(document.querySelectorAll('.shop-grid > .slot'));
+})();</script><script>(function(){var inp=document.getElementById('srchIn');if(!inp)return;var clr=document.getElementById('srchClr'),info=document.getElementById('srchInfo'),no=document.getElementById('srchNo'),wa=document.getElementById('srchWa'),slots=[].slice.call(document.querySelectorAll('.shop-grid > .slot'));
 var M={'ə':'e','ı':'i','ö':'o','ü':'u','ş':'s','ç':'c','ğ':'g','İ':'i','I':'i','Ə':'e','Ö':'o','Ü':'u','Ş':'s','Ç':'c','Ğ':'g'};
 function nz(t){return (t||'').replace(/[əıöüşçğİIƏÖÜŞÇĞ]/g,function(c){return M[c]}).toLowerCase().replace(/\s+/g,' ').trim()}
 var idx=slots.map(function(sl){var t=nz(sl.innerText);if(/kisi/.test(t))t+=' erkek';if(/qadin/.test(t))t+=' xanim';return t});
@@ -1146,7 +1184,7 @@ info.textContent=q?(n?n+' saat tapıldı':''):'';no.hidden=!(q&&!n);
 if(wa)wa.setAttribute('data-wa-text','Salam, "'+inp.value.trim()+'" saatını axtarıram.')}
 inp.addEventListener('input',run);clr.addEventListener('click',function(){inp.value='';run();inp.focus()});
 inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();inp.blur()}});
-})();</script><button type="button" id="cartFab" class="cartFab" aria-label="Səbət" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#06130F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.4l2.2 11h9.8l2-8H6.4"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="16.5" cy="19.5" r="1.4"/></svg><span id="cartCount">0</span></button>
+})();</script><button type="button" id="cartFab" class="cartFab" aria-label="Səbət"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#06130F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.4l2.2 11h9.8l2-8H6.4"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="16.5" cy="19.5" r="1.4"/></svg><span id="cartCount">0</span></button>
 <div id="cartToast" class="cartToast" role="status" aria-live="polite"></div>
 <div id="cartModal" class="cartModal" hidden><div class="cartBack" data-cx></div><div class="cartSheet" role="dialog" aria-modal="true" aria-label="Səbət"><div class="cartHead"><span>Səbətiniz</span><button type="button" data-cx aria-label="Bağla">&times;</button></div><div id="cartList" class="cartList"></div><div id="cartFoot" class="cartFoot"><div class="cartTot"><span>Cəmi</span><b id="cartTotal">0 AZN</b></div><a class="tap-btn cartOrder" id="cartOrder" target="_blank" rel="noopener" href="https://wa.me/994556646002" data-wa-text="Salam, sifariş vermək istəyirəm.">WhatsApp-da sifariş et</a><button type="button" class="cartClear" id="cartClear">Səbəti təmizlə</button><p class="cartNote">Ödəniş saytda yoxdur. Çatdırılma və ödənişi WhatsApp-da razılaşdırırıq.</p></div></div></div>
 <script>(function(){
@@ -1161,7 +1199,7 @@ var d=document.documentElement.classList.contains('disc-on');return {name:t?t.te
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function render(){var ids=Object.keys(cart).filter(function(k){return cart[k]>0&&cards[k]}),n=0,sum=0,msg=[];
 ids.forEach(function(k,j){var f=info(k),q=cart[k];n+=q;sum+=f.price*q;msg.push((j+1)+') '+f.name+' ×'+q+' — '+(f.price*q)+' AZN')});
-cnt.textContent=n;fab.hidden=!n;
+cnt.textContent=n;cnt.style.display=n?'':'none';fab.hidden=false;
 if(!ids.length){list.innerHTML='<div class="cartEmpty">Səbətiniz boşdur.<br>Bəyəndiyiniz saatı "Səbətə at" ilə əlavə edin.<br><button type="button" data-go>Saatlara bax</button></div>';foot.hidden=true;return}
 foot.hidden=false;
 list.innerHTML=ids.map(function(k){var f=info(k),q=cart[k];return '<div class="cartRow"><img src="'+esc(f.src)+'" alt=""><div><div class="cn">'+esc(f.name)+'</div><div class="cp">'+f.price+' AZN</div><div class="cartQty"><button type="button" data-m="'+k+'" aria-label="Azalt">−</button><span>'+q+'</span><button type="button" data-p="'+k+'" aria-label="Artır">+</button></div></div><button type="button" class="cd" data-d="'+k+'">Sil</button></div>'}).join('');
@@ -1183,5 +1221,85 @@ document.getElementById('cartClear').addEventListener('click',function(){cart={}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!mod.hidden)close()});
 new MutationObserver(function(){render()}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 render();
-})();</script></body>
+})();</script><script>
+(function(){
+var DICT={"Xoş gəlmisiniz!": ["Добро пожаловать!", "Welcome!"], "Kimin üçün saat axtarırsınız?": ["Для кого вы ищете часы?", "Who are you shopping for?"], "Qadın üçün": ["Для женщин", "For women"], "Kişi üçün": ["Для мужчин", "For men"], "Hamısına bax": ["Смотреть все", "Browse all"],"Səs açıq": ["Звук вкл.", "Sound on"], "Səs bağlı": ["Звук выкл.", "Sound off"], "↻ Yenidən oynat": ["↻ Повторить", "↻ Replay"], "Açılışa özəl": ["К открытию", "Grand opening"], "Sizin üçün hədiyyə var": ["Для вас подарок", "A gift for you"], "ENDİRİM": ["СКИДКА", "DISCOUNT"], "bütün saatlara": ["на все часы", "on all watches"], "Hədiyyənizi götürmək üçün düyməyə toxunun": ["Нажмите кнопку, чтобы забрать подарок", "Tap the button to claim your gift"], "Təbriklər!": ["Поздравляем!", "Congratulations!"], "50% endirim qazandınız!": ["Вы получили скидку 50%!", "You won 50% off!"], "Qiymətlər yeniləndi, kolleksiyaya keçirik…": ["Цены обновлены, переходим в коллекцию…", "Prices updated, heading to the collection…"], "Endirimi götür": ["Забрать скидку", "Claim discount"], "Kolleksiya": ["Коллекция", "Collection"], "Sifariş": ["Заказ", "Order"], "Əlaqə": ["Контакты", "Contact"], "WhatsApp ilə yaz": ["Написать в WhatsApp", "Message on WhatsApp"], "Yeni seriya · Cəsarətlilər üçün": ["Новая серия · Для смелых", "New series · For the bold"], "Vaxtı": ["Управляйте", "Command"], "gücünüzlə": ["временем", "your time"], "idarə edin.": ["уверенно.", "with power."], "Kişi və qadın saatları bir yerdə. Sizə yaraşanı seçin, WhatsApp-da bir mesaj yazın, çatdırılma və ödənişi birbaşa razılaşdırın.": ["Мужские и женские часы в одном месте. Выберите свои, напишите в WhatsApp и договоритесь о доставке и оплате напрямую.", "Men’s and women’s watches in one place. Pick yours, send a WhatsApp message and arrange delivery and payment directly."], "Kolleksiyaya bax": ["Смотреть коллекцию", "View collection"], "Sual ver": ["Задать вопрос", "Ask a question"], "Video oynat": ["Смотреть видео", "Play video"], "Yüksək keyfiyyət": ["Высокое качество", "High quality"], "Çatdırılma": ["Доставка", "Delivery"], "Etibarlı alış-veriş": ["Надёжная покупка", "Trusted shopping"], "Peşəkar dəstək": ["Профессиональная поддержка", "Expert support"], "SAATLAR": ["ЧАСЫ", "WATCHES"], "Seçilmiş": ["Избранные", "Selected"], "saatlar": ["часы", "watches"], "Bəyəndiyiniz modeli seçin və WhatsApp-da yazın.": ["Выберите понравившуюся модель и напишите в WhatsApp.", "Choose a model you like and message us on WhatsApp."], "Bu adla saat tapılmadı.": ["Часы с таким названием не найдены.", "No watch found with that name."], "WhatsApp-da soruş, tapaq": ["Спросите в WhatsApp, найдём", "Ask on WhatsApp, we’ll find it"], "Kişi": ["Мужские", "Men"], "Qadın": ["Женские", "Women"], "Hamısı": ["Все", "All"], "Standart sıra": ["По умолчанию", "Default order"], "Ən ucuz": ["Сначала дешёвые", "Cheapest first"], "Ən bahalı": ["Сначала дорогие", "Most expensive first"], "Endirim bitir": ["Скидка закончится через", "Discount ends in"], "gün": ["дн", "days"], "saat": ["ч", "hrs"], "dəq": ["мин", "min"], "san": ["сек", "sec"], "WhatsApp ilə sifariş et": ["Заказать в WhatsApp", "Order on WhatsApp"], "Biləyində yoxla": ["Примерить на запястье", "Try on your wrist"], "Kamera açılır…": ["Камера открывается…", "Opening camera…"], "Kameranı çevir": ["Переключить камеру", "Flip camera"], "Şəkil yüklə": ["Загрузить фото", "Upload photo"], "Şəkli saxla": ["Сохранить фото", "Save photo"], "Bu saatı WhatsApp ilə sifariş et": ["Заказать эти часы в WhatsApp", "Order this watch on WhatsApp"], "Sıfırla": ["Сбросить", "Reset"], "Avtomatik izləmə: açıq": ["Автоотслеживание: вкл.", "Auto-tracking: on"], "Avtomatik izləmə: bağlı": ["Автоотслеживание: выкл.", "Auto-tracking: off"], "Avtomatik izləmə: ": ["Автоотслеживание: ", "Auto-tracking: "], "açıq": ["вкл.", "on"], "bağlı": ["выкл.", "off"], "Kameranı aç": ["Открыть камеру", "Open camera"], "Kameranı bağla": ["Закрыть камеру", "Close camera"], "Əlinizi kameraya göstərin": ["Покажите руку камере", "Show your hand to the camera"], "Saatı biləyinizin üstünə sürüşdürün": ["Перетащите часы на запястье", "Drag the watch onto your wrist"], "Necə": ["Как", "How to"], "sifariş": ["заказать", "order"], "etmək olar": ["часы", "a watch"], "Modeli seçin": ["Выберите модель", "Choose a model"], "Kolleksiyadan bəyəndiyiniz saatı tapın.": ["Найдите понравившиеся часы в коллекции.", "Find the watch you like in the collection."], "WhatsApp-da yazın": ["Напишите в WhatsApp", "Write on WhatsApp"], "“Sifariş et” düyməsinə basın və modelin adını göndərin.": ["Нажмите «Заказать» и отправьте название модели.", "Press “Order” and send the model name."], "Çatdırılma və ödəniş": ["Доставка и оплата", "Delivery and payment"], "Ünvanı və ödəniş üsulunu satıcı ilə birbaşa razılaşdırın.": ["Адрес и способ оплаты согласуйте напрямую с продавцом.", "Arrange the address and payment method directly with the seller."], "Bizimlə": ["Свяжитесь", "Get"], "əlaqə": ["с", "in"], "saxlayın": ["нами", "touch"], "Suallarınız üçün yazın, modelin mövcudluğunu dərhal deyək.": ["Пишите по любым вопросам, сразу сообщим о наличии модели.", "Write to us with any question, we’ll confirm availability right away."], "Telefon": ["Телефон", "Phone"], "Ünvan": ["Адрес", "Address"], "İş saatları": ["Часы работы", "Working hours"], "Bütün hüquqlar qorunur.": ["Все права защищены.", "All rights reserved."], "Səbətiniz": ["Ваша корзина", "Your cart"], "Cəmi": ["Итого", "Total"], "WhatsApp-da sifariş et": ["Заказать в WhatsApp", "Order on WhatsApp"], "Səbəti təmizlə": ["Очистить корзину", "Clear cart"], "Ödəniş saytda yoxdur. Çatdırılma və ödənişi WhatsApp-da razılaşdırırıq.": ["Оплаты на сайте нет. Доставку и оплату согласуем в WhatsApp.", "There is no payment on the site. We arrange delivery and payment on WhatsApp."], "Səbətiniz boşdur.": ["Ваша корзина пуста.", "Your cart is empty."], "Bəyəndiyiniz saatı ": ["Добавьте понравившиеся часы кнопкой ", "Add a watch you like with "], "Səbətə at": ["В корзину", "Add to cart"], " ilə əlavə edin.": [".", "."], "Səbətə əlavə olundu ✓": ["Добавлено в корзину ✓", "Added to cart ✓"], "Əlavə olundu ✓": ["Добавлено ✓", "Added ✓"], "Sil": ["Удалить", "Remove"], "Kopyalandı ✓": ["Скопировано ✓", "Copied ✓"], "Nömrəni basılı tutun": ["Удерживайте номер", "Press and hold the number"], "Bağla": ["Закрыть", "Close"], "Sizə uyğun yolu seçin. Biri açılmasa, digərini yoxlayın.": ["Выберите удобный способ. Если один не откроется, попробуйте другой.", "Pick what suits you. If one doesn’t open, try another."], "WhatsApp tətbiqində aç": ["Открыть в приложении WhatsApp", "Open in WhatsApp app"], "WhatsApp-ı brauzerdə aç": ["Открыть WhatsApp в браузере", "Open WhatsApp in browser"], "Zəng et": ["Позвонить", "Call"], "Bizimlə əlaqə": ["Связаться с нами", "Contact us"], "Ən çox verilən suallar": ["Частые вопросы", "Frequently asked questions"], "FAQ": ["FAQ", "FAQ"], "Necə sifariş verə bilərəm?": ["Как сделать заказ?", "How do I place an order?"], "Kolleksiyadan bəyəndiyiniz saatı seçin və “WhatsApp ilə sifariş et” düyməsinə basın. Modelin adı hazır mesajla bizə gedəcək, qalanını WhatsApp-da razılaşdırırıq.": ["Выберите часы в коллекции и нажмите «Заказать в WhatsApp». Название модели уйдёт нам готовым сообщением, остальное согласуем в WhatsApp.", "Pick a watch from the collection and press “Order on WhatsApp”. The model name is sent to us in a ready message, and we arrange the rest on WhatsApp."], "Ödəniş necə olur?": ["Как проходит оплата?", "How does payment work?"], "Saytda ödəniş yoxdur. Ödəniş üsulunu satıcı ilə WhatsApp-da birbaşa razılaşdırırsınız.": ["Оплаты на сайте нет. Способ оплаты вы согласуете с продавцом напрямую в WhatsApp.", "There is no payment on the site. You arrange the payment method directly with the seller on WhatsApp."], "Çatdırılma necə həyata keçirilir?": ["Как осуществляется доставка?", "How is delivery done?"], "Ünvanı və çatdırılma şərtlərini sifariş zamanı satıcı ilə birbaşa razılaşdırırsınız.": ["Адрес и условия доставки вы согласуете с продавцом напрямую при заказе.", "You arrange the address and delivery terms directly with the seller when ordering."], "Saat stokda varmı?": ["Есть ли часы в наличии?", "Is the watch in stock?"], "Bəyəndiyiniz modeli yazın, mövcudluğunu dərhal deyək.": ["Напишите понравившуюся модель, сразу сообщим о наличии.", "Write the model you like and we’ll confirm availability right away."], "Endirim necə işləyir?": ["Как работает скидка?", "How does the discount work?"], "“TOXUN” düyməsinə toxunanda açılış endirimi aktiv olur və qiymətlər yenilənir. Endirimin bitmə vaxtı yuxarıdakı sayğacda göstərilir.": ["При нажатии на «TOXUN» включается скидка к открытию и цены обновляются. Время окончания скидки показано на счётчике выше.", "Tapping “TOXUN” activates the opening discount and updates the prices. The end time is shown on the counter above."], "Saatı biləyimdə necə yoxlaya bilərəm?": ["Как примерить часы на запястье?", "How can I try the watch on my wrist?"], "Saat kartında “Biləyində yoxla” düyməsinə basın. Kameranı açıb saatı biləyinizin üstündə görə bilərsiniz.": ["Нажмите «Примерить на запястье» на карточке часов. Откройте камеру и увидите часы на своём запястье.", "Press “Try on your wrist” on the watch card. Open the camera and see the watch on your wrist."], "Sizinlə necə əlaqə saxlaya bilərəm?": ["Как с вами связаться?", "How can I contact you?"], "WhatsApp-da yazın və ya +994 55 664 60 02 nömrəsinə zəng edin.": ["Напишите в WhatsApp или позвоните по номеру +994 55 664 60 02.", "Write on WhatsApp or call +994 55 664 60 02."], "Saatın adını yazın: Model 03, Sport, Qızıl, Qadın...": ["Название часов: Model 03, Sport, Qızıl, Женские...", "Type a watch name: Model 03, Sport, Qızıl, Women..."], "Saat axtar": ["Поиск часов", "Search watches"], "Təmizlə": ["Очистить", "Clear"], "Səbət": ["Корзина", "Cart"], "Filtr": ["Фильтр", "Filter"], "Çeşidlə": ["Сортировка", "Sort"], "Dil": ["Язык", "Language"]};
+var IDX={az:-1,ru:0,en:1};
+var lang='az',busy=false;
+var RULES=[[/^(\d+) saat tapıldı$/,function(n,l){return l==='ru'?'Найдено: '+n:n+' found'}]];
+function tr(v,l){var k=v.replace(/\s+/g,' ');var kt=k.trim();var d=DICT[kt];
+ if(d)return v.replace(kt,d[IDX[l]]);
+ for(var i=0;i<RULES.length;i++){var m=kt.match(RULES[i][0]);if(m)return v.replace(kt,RULES[i][1](m[1],l))}
+ return null}
+function skip(n){var p=n.parentNode;return !p||/^(SCRIPT|STYLE|TEXTAREA|OPTION)$/.test(p.nodeName)&&p.nodeName!=='OPTION'}
+function doNode(n){
+ if(n.__az===undefined){if(lang==='az')return;var r=tr(n.nodeValue,lang);if(r!==null&&r!==n.nodeValue){n.__az=n.nodeValue;n.nodeValue=r}return}
+ if(lang==='az'){n.nodeValue=n.__az;delete n.__az;return}
+ var r2=tr(n.__az,lang);n.nodeValue=r2===null?n.__az:r2}
+var ATTR=['placeholder','aria-label'];
+function doAttrs(el){ATTR.forEach(function(a){if(!el.hasAttribute(a))return;var k='data-az-'+a;
+ if(lang==='az'){if(el.hasAttribute(k)){el.setAttribute(a,el.getAttribute(k));el.removeAttribute(k)}return}
+ var base=el.hasAttribute(k)?el.getAttribute(k):el.getAttribute(a);var d=DICT[base];
+ if(d){if(!el.hasAttribute(k))el.setAttribute(k,base);el.setAttribute(a,d[IDX[lang]])}})}
+function walk(root){
+ if(root.nodeType===3){if(!skip(root))doNode(root);return}
+ if(root.nodeType!==1||/^(SCRIPT|STYLE|SVG)$/i.test(root.nodeName))return;
+ var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,list=[];
+ while((n=tw.nextNode()))if(!skip(n)&&n.nodeValue.trim())list.push(n);
+ list.forEach(doNode);doAttrs(root);
+ root.querySelectorAll('[placeholder],[aria-label]').forEach(doAttrs)}
+function apply(l){lang=l;busy=true;try{walk(document.body)}finally{busy=false}
+ document.documentElement.lang=l;
+ document.querySelectorAll('.langSw button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===l?'true':'false')});
+ try{localStorage.setItem('wgLang',l)}catch(e){}}
+var mo=new MutationObserver(function(ms){if(busy||lang==='az')return;busy=true;
+ try{ms.forEach(function(m){m.addedNodes.forEach(function(n){walk(n)})})}finally{busy=false}});
+mo.observe(document.body,{childList:true,subtree:true});
+document.querySelectorAll('.langSw button').forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-lang'))})});
+var saved='az';try{saved=localStorage.getItem('wgLang')||'az'}catch(e){}
+if(saved!=='az'&&IDX[saved]!==undefined)apply(saved);
+})();
+(function(){
+/* ===== ENDİRİM SAYĞACI: admin paneli olanda bu tarixi oradan götürəcəyik ===== */
+var CFG=window.WG_CONFIG=window.WG_CONFIG||{discountEnd:'2026-12-31T23:59:59+04:00'};
+var bar=document.getElementById('cdBar');if(!bar)return;
+var ids=['cdD','cdH','cdM','cdS'].map(function(i){return document.getElementById(i)});
+function pad(n){return n<10?'0'+n:''+n}
+function tick(){var end=Date.parse(CFG.discountEnd);var d=end-Date.now();
+ if(!end||isNaN(end)||d<=0){bar.hidden=true;return false}
+ bar.hidden=false;var s=Math.floor(d/1000);
+ ids[0].textContent=pad(Math.floor(s/86400));ids[1].textContent=pad(Math.floor(s%86400/3600));
+ ids[2].textContent=pad(Math.floor(s%3600/60));ids[3].textContent=pad(s%60);return true}
+if(tick()){var t=setInterval(function(){if(!tick())clearInterval(t)},1000)}
+})();
+(function(){
+var grid=document.querySelector('.shop-grid');if(!grid)return;
+var slots=[].slice.call(grid.querySelectorAll('.slot'));
+slots.forEach(function(sl,i){var tx=sl.textContent;
+ sl.setAttribute('data-g',/Qadın/.test(tx)?'w':'m');
+ var m=tx.match(/(\d+)\s*AZN/);sl.setAttribute('data-p',m?m[1]:'0');sl.setAttribute('data-i',i)});
+var f='all',sort='def';
+function run(){slots.forEach(function(sl){sl.classList.toggle('fltOff',f!=='all'&&sl.getAttribute('data-g')!==f)});
+ var arr=slots.slice();
+ if(sort!=='def')arr.sort(function(a,b){var d=a.getAttribute('data-p')-b.getAttribute('data-p');return sort==='asc'?d:-d});
+ else arr.sort(function(a,b){return a.getAttribute('data-i')-b.getAttribute('data-i')});
+ arr.forEach(function(sl,i){sl.style.order=i})}
+document.querySelectorAll('.fltChip').forEach(function(b){b.addEventListener('click',function(){f=b.getAttribute('data-f');
+ document.querySelectorAll('.fltChip').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});run()})});
+var sel=document.getElementById('sortSel');if(sel)sel.addEventListener('change',function(){sort=sel.value;run()});
+})();
+</script>
+<script>(function(){
+var g=document.getElementById('gate');if(!g)return;
+try{if(sessionStorage.getItem('wgGate')){g.hidden=true;return}}catch(e){}
+var root=document.documentElement,prev=root.style.overflow;root.style.overflow='hidden';
+function done(k){
+ if(k==='m'||k==='w'){var c=document.querySelector('.fltChip[data-f="'+k+'"]');if(c)c.click()}
+ try{sessionStorage.setItem('wgGate','1')}catch(e){}
+ g.classList.add('out');root.style.overflow=prev;setTimeout(function(){g.hidden=true},450);document.removeEventListener('keydown',esc)}
+function esc(e){if(e.key==='Escape')done('all')}
+document.addEventListener('keydown',esc);
+g.querySelectorAll('[data-g]').forEach(function(b){b.addEventListener('click',function(){done(b.getAttribute('data-g'))})});
+})();</script>
+</body>
 </html>
