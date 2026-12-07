@@ -375,6 +375,20 @@ a:focus-visible{outline:3px solid #E4FF1A;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.rbRing{animation:none}}
 .rbCorner{position:absolute;top:2%;left:0;z-index:3;width:104px;height:104px}
 @media (max-width:640px){.rbCorner{width:80px;height:80px;top:0;left:8px}.rbCorner .rbSl{padding:16px 10px}}
+.srchWrap{display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:4px}
+.srch{display:flex;align-items:center;gap:12px;width:100%;max-width:560px;box-sizing:border-box;background:rgba(6,19,15,.7);border:1.5px solid rgba(228,255,26,.55);border-radius:999px;padding:0 8px 0 20px;height:54px;box-shadow:0 0 0 0 rgba(228,255,26,0);transition:box-shadow .25s,border-color .25s}
+.srch:focus-within{border-color:#E4FF1A;box-shadow:0 0 0 4px rgba(228,255,26,.16),0 0 26px rgba(228,255,26,.2)}
+.srch svg{flex:none}
+.srch input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#EAF1EF;font:600 16px Manrope,Inter,sans-serif;height:100%;-webkit-appearance:none;appearance:none}
+.srch input::placeholder{color:#7D9692;font-weight:500}
+.srch input::-webkit-search-cancel-button{display:none}
+.srch button{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:rgba(228,255,26,.14);color:#E4FF1A;font-size:22px;line-height:1;cursor:pointer;padding:0 0 2px}
+.srchInfo{min-height:18px;color:#9DB6B1;font:600 13px Manrope,Inter,sans-serif;letter-spacing:.04em}
+.srchNo{display:flex;flex-direction:column;align-items:center;gap:12px}
+.srchNo[hidden]{display:none}
+.srchNo p{margin:0;color:#EAF1EF;font:700 17px Manrope,Inter,sans-serif}
+.srchNo a{display:inline-block;background:linear-gradient(135deg,#F6FF8F,#E4FF1A);color:#14211E;font-weight:700;font-size:15px;padding:12px 22px;border-radius:8px;text-decoration:none}
+.shop-grid > .slot[hidden]{display:none !important}
 </style>
 </head>
 <body>
@@ -577,6 +591,7 @@ a:focus-visible{outline:3px solid #E4FF1A;outline-offset:3px}
 <div style="display: flex; align-items: center; justify-content: center; gap: 14px"><span style="width: 64px; height: 1px; background: rgba(228,255,26,0.55)"></span><span style="width: 8px; height: 8px; background: #E4FF1A; transform: rotate(45deg)"></span><span style="width: 64px; height: 1px; background: rgba(228,255,26,0.55)"></span></div>
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #9DB6B1; max-width: 460px">Bəyəndiyiniz modeli seçin və WhatsApp-da yazın.</p>
 </div>
+<div class="srchWrap" style="margin-top:-24px"><label class="srch"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#E4FF1A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="srchIn" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="Saatın adını yazın: Model 03, Sport, Qızıl, Qadın..." aria-label="Saat axtar"><button type="button" id="srchClr" aria-label="Təmizlə" hidden>&times;</button></label><div id="srchInfo" class="srchInfo" aria-live="polite"></div><div id="srchNo" class="srchNo" hidden><p>Bu adla saat tapılmadı.</p><a class="tap-btn" id="srchWa" target="_blank" rel="noopener" href="https://wa.me/994556646002" data-wa-text="Salam, saat axtarıram.">WhatsApp-da soruş, tapaq</a></div></div>
 <div class="shop-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px">
 <div class="slot" style="height: 574px"><div class="tap-card prod" tabindex="0" style="background: linear-gradient(160deg, #16403F 0%, #0C2427 70%); border: 1px solid rgba(228,255,26,0.28); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
 <div style="position: relative; height: 300px; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 46%, rgba(46,120,118,0.7) 0%, rgba(23,56,58,0.35) 45%, transparent 75%)">
@@ -1084,5 +1099,15 @@ function mv(x,y){var r=w.getBoundingClientRect(),px=(x-r.left)/r.width-.5,py=(y-
 function rs(){sv.style.setProperty('--ry','0deg');sv.style.setProperty('--rx','0deg')}
 document.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'||e.buttons||e.pointerType==='touch')mv(e.clientX,e.clientY)},{passive:true});
 document.addEventListener('pointerleave',rs);w.addEventListener('pointerup',function(){setTimeout(rs,900)});
-})();</script><script>(function(){var w=document.getElementById('rbAd');if(!w)return;var sl=w.querySelectorAll('.rbSl'),i=0;if(sl.length<2)return;setInterval(function(){sl[i].classList.remove('on');i=(i+1)%sl.length;sl[i].classList.add('on')},2200)})();</script></body>
+})();</script><script>(function(){var w=document.getElementById('rbAd');if(!w)return;var sl=w.querySelectorAll('.rbSl'),i=0;if(sl.length<2)return;setInterval(function(){sl[i].classList.remove('on');i=(i+1)%sl.length;sl[i].classList.add('on')},2200)})();</script><script>(function(){var inp=document.getElementById('srchIn');if(!inp)return;var clr=document.getElementById('srchClr'),info=document.getElementById('srchInfo'),no=document.getElementById('srchNo'),wa=document.getElementById('srchWa'),slots=[].slice.call(document.querySelectorAll('.shop-grid > .slot'));
+var M={'ə':'e','ı':'i','ö':'o','ü':'u','ş':'s','ç':'c','ğ':'g','İ':'i','I':'i','Ə':'e','Ö':'o','Ü':'u','Ş':'s','Ç':'c','Ğ':'g'};
+function nz(t){return (t||'').replace(/[əıöüşçğİIƏÖÜŞÇĞ]/g,function(c){return M[c]}).toLowerCase().replace(/\s+/g,' ').trim()}
+var idx=slots.map(function(sl){var t=nz(sl.innerText);if(/kisi/.test(t))t+=' erkek';if(/qadin/.test(t))t+=' xanim';return t});
+function run(){var q=nz(inp.value),n=0;clr.hidden=!q;
+slots.forEach(function(sl,i){var ok=!q||q.split(' ').every(function(w){return idx[i].indexOf(w)>-1});sl.hidden=!ok;if(ok)n++});
+info.textContent=q?(n?n+' saat tapıldı':''):'';no.hidden=!(q&&!n);
+if(wa)wa.setAttribute('data-wa-text','Salam, "'+inp.value.trim()+'" saatını axtarıram.')}
+inp.addEventListener('input',run);clr.addEventListener('click',function(){inp.value='';run();inp.focus()});
+inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();inp.blur()}});
+})();</script></body>
 </html>
